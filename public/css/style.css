@@ -57,6 +57,8 @@ p { margin: 0 0 1em; }
 .icon-btn { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; text-decoration: none; }
 .icon-btn:hover { background: var(--surface-2); }
 .icon-btn .icon { width: 22px; height: 22px; }
+/* تغییر تم به شکل دایره‌ای که از دکمه پخش می‌شود */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 .theme-toggle .sun, :root[data-theme="dark"] .theme-toggle .moon { display: none; }
 :root[data-theme="dark"] .theme-toggle .sun { display: block; }
 
@@ -85,9 +87,8 @@ p { margin: 0 0 1em; }
 .stock-note { margin-top: 10px; font-size: .9rem; color: var(--muted); }
 .safety-line { display: flex; gap: 8px; align-items: flex-start; margin-top: 18px; font-size: .9rem; color: var(--muted); max-width: 52ch; }
 .safety-line .icon { margin-top: 5px; color: var(--warn-ink); }
-.hero-photo { justify-self: center; width: 100%; max-width: 460px; border-radius: 999px 999px 28px 28px; overflow: hidden; box-shadow: var(--shadow); background: var(--surface-2); }
+.hero-photo { justify-self: center; width: 100%; max-width: 460px; border-radius: 32px; overflow: hidden; box-shadow: var(--shadow); background: var(--surface-2); }
 .hero-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-:root[data-theme="dark"] .hero-photo img { filter: brightness(.9); }
 
 .stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
 .stepper button { width: 44px; height: 44px; border: 0; background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center; }

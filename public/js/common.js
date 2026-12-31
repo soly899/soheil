@@ -85,16 +85,33 @@ function brand(href = './') {
     word.content.firstChild);
 }
 
+// رنگ تازه به شکل دایره از دور دکمه شروع می‌شود و تا گوشه‌ی دور صفحه می‌رسد
+function switchTheme(button) {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  const apply = () => {
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('vssm-theme', next); } catch { /* بدون ذخیره */ }
+  };
+  // مرورگر قدیمی یا «کاهش حرکت» در سیستم: تغییر فوری
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { apply(); return; }
+  const box = button.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(apply).ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: [`circle(${box.width / 2}px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration: 700, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' },
+    );
+  }).catch(() => { /* مرورگر انیمیشن را رد کرد؛ رنگ عوض شده است */ });
+}
+
 function themeButton() {
   const moon = icon('moon'); moon.classList.add('moon');
   const sun = icon('sun'); sun.classList.add('sun');
   return h('button', {
     class: 'icon-btn theme-toggle', type: 'button', title: 'حالت روشن و تاریک', 'aria-label': 'تغییر حالت روشن و تاریک',
-    onclick() {
-      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      try { localStorage.setItem('vssm-theme', next); } catch { /* بدون ذخیره */ }
-    },
+    onclick: (event) => switchTheme(event.currentTarget),
   }, moon, sun);
 }
 
@@ -236,8 +253,7 @@ async function initLayout() {
   document.body.append(h('footer', { class: 'site-footer' },
     h('div', { class: 'wrap' },
       brand(),
-      h('p', null, 'اطلاعات این سایت جای تشخیص و درمان پزشک را نمی‌گیرد.'),
-      h('a', { href: 'admin', target: '_blank', rel: 'noopener' }, 'پنل مدیریت'))));
+      h('p', null, 'اطلاعات این سایت جای تشخیص و درمان پزشک را نمی‌گیرد.'))));
   updateBadge();
   return { config, user: me.user };
 }
