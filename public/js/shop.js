@@ -53,7 +53,7 @@
             h('button', { class: 'btn ghost', type: 'button', onclick() { cart.add(p.id, qty); toast('به سبد خرید اضافه شد.'); } }, 'افزودن به سبد')),
           p.stock !== null && p.stock > 0 && p.stock <= 5 ? h('p', { class: 'stock-note' }, `فقط ${fa(p.stock)} عدد در انبار مانده است.`) : null,
           notices.length ? h('p', { class: 'safety-line' }, icon('alert'), h('span', null, notices[0])) : null),
-        h('div', { class: 'hero-photo' }, h('img', { src: p.image, alt: p.name, width: 1200, height: 1500 }))),
+        h('div', { class: `hero-photo${/\.(webp|png)$/.test(p.image) ? ' cutout' : ''}` }, h('img', { src: p.image, alt: p.name, width: 1200, height: 1500 }))),
 
       p.features.length ? h('section', { class: 'band', id: 'features' },
         h('div', { class: 'wrap features' }, p.features.map((f, i) => h('div', { class: 'feature' },

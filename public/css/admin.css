@@ -29,7 +29,7 @@ th, td { padding: 10px 12px; text-align: start; border-bottom: 1px solid var(--l
 th { font-weight: 800; background: var(--surface-2); }
 tr:last-child td { border-bottom: 0; }
 td.wrap-text { white-space: normal; min-width: 200px; }
-td img { width: 44px; height: 55px; object-fit: cover; border-radius: 8px; }
+td img { width: 44px; height: 55px; object-fit: cover; border-radius: 8px; background: var(--surface-2); }
 td select { min-width: 130px; padding: 4px 8px; font-size: .86rem; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .toolbar input, .toolbar select { width: auto; min-width: 200px; }
